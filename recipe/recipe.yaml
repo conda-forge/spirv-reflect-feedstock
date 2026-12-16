@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.4.363.0"
+  version: "1.4.370.0"
 
 package:
   name: spirv-reflect
@@ -10,9 +10,7 @@ package:
 # Vulkan SDK components use vulkan-sdk-* tags for stable releases.
 source:
   url: https://github.com/KhronosGroup/SPIRV-Reflect/archive/refs/tags/vulkan-sdk-${{ version }}.tar.gz
-  sha256: e0b2914648ab2eac1c83851911199e73f868d966e183531e4c227a258ea07bc6
-  patches:
-    - add-shared-library.patch
+  sha256: 958d707efc1d43b245d233b750f66ca3b3f9faf17617874a38b25b765a6f4b94
 
 build:
   number: 0
@@ -25,7 +23,9 @@ requirements:
     - cmake
     - ninja
   run_exports:
-    - ${{ pin_subpackage("spirv-reflect", upper_bound="x") }}
+    # Callers allocate structs whose size changes between releases, so upstream
+    # requires the library to exactly match the header version.
+    - ${{ pin_subpackage("spirv-reflect", upper_bound="x.x.x.x") }}
 
 tests:
   - package_contents:
