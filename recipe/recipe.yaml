@@ -23,7 +23,9 @@ requirements:
     - cmake
     - ninja
   run_exports:
-    - ${{ pin_subpackage("spirv-reflect", upper_bound="x") }}
+    # Callers allocate structs whose size changes between releases, so upstream
+    # requires the library to exactly match the header version.
+    - ${{ pin_subpackage("spirv-reflect", upper_bound="x.x.x.x") }}
 
 tests:
   - package_contents:
