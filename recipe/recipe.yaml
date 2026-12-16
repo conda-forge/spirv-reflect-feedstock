@@ -11,8 +11,6 @@ package:
 source:
   url: https://github.com/KhronosGroup/SPIRV-Reflect/archive/refs/tags/vulkan-sdk-${{ version }}.tar.gz
   sha256: 958d707efc1d43b245d233b750f66ca3b3f9faf17617874a38b25b765a6f4b94
-  patches:
-    - add-shared-library.patch
 
 build:
   number: 0
